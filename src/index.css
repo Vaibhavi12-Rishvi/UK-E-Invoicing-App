@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif;
+  --color-navy-950: #060f2a;
+  --color-navy-900: #0a1a44;
+  --color-navy-800: #0f2760;
+  --color-royal-700: #1d3fae;
+  --color-royal-600: #2450d8;
+  --color-royal-500: #3b6cf5;
+  --color-royal-100: #e3ebff;
+  --color-royal-50: #f2f6ff;
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-float-slow: float 8s ease-in-out infinite reverse;
+  --animate-fade-up: fade-up 0.7s ease-out both;
+  --animate-flow: flow 2.4s linear infinite;
+  --animate-orbit: orbit 60s linear infinite;
+  --animate-orbit-rev: orbit 60s linear infinite reverse;
+  --animate-orbit-slow: orbit 90s linear infinite reverse;
+  --animate-orbit-slow-rev: orbit 90s linear infinite;
+  --animate-sway: sway 9s ease-in-out infinite alternate;
+  --animate-sway-rev: sway-rev 9s ease-in-out infinite alternate;
+  --animate-sway-slow: sway 12s ease-in-out infinite alternate;
+  --animate-sway-rev-slow: sway-rev 12s ease-in-out infinite alternate;
+  --animate-marquee: marquee 26s linear infinite;
+  --animate-gradient: gradient 6s ease infinite;
+  --animate-ping-slow: ping-slow 3s ease-out infinite;
+  --animate-shine: shine 3.5s ease-in-out infinite;
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes sway {
+    from { transform: rotate(-15deg); }
+    to { transform: rotate(15deg); }
+  }
+  @keyframes sway-rev {
+    from { transform: rotate(15deg); }
+    to { transform: rotate(-15deg); }
+  }
+  @keyframes marquee {
+    to { transform: translateX(-50%); }
+  }
+  @keyframes orbit {
+    to { transform: rotate(360deg); }
+  }
+  @keyframes gradient {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+  @keyframes ping-slow {
+    0% { transform: scale(1); opacity: 0.5; }
+    100% { transform: scale(1.7); opacity: 0; }
+  }
+  @keyframes shine {
+    0%, 60% { transform: translateX(-120%) skewX(-20deg); }
+    100% { transform: translateX(320%) skewX(-20deg); }
+  }
+  @keyframes flow {
+    from { stroke-dashoffset: 24; }
+    to { stroke-dashoffset: 0; }
+  }
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-white font-sans text-slate-700 antialiased; }
+}
+
+/* Shared button styles — use these everywhere for a consistent look */
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-royal-600 to-violet-500 px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-royal-600/30 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-royal-600/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-royal-600;
+  }
+  .btn-primary.btn-sm { @apply px-5 py-2.5; }
+  .btn-light {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-white px-7 py-3.5 text-sm font-semibold text-royal-600 shadow-lg shadow-black/10 transition-all duration-200 hover:-translate-y-0.5 hover:bg-royal-50 hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white;
+  }
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-7 py-3.5 text-sm font-semibold text-navy-900 transition-all duration-200 hover:-translate-y-0.5 hover:border-royal-500 hover:text-royal-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-royal-600;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
