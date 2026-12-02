@@ -16,7 +16,7 @@ const articles: Article[] = [
     excerpt:
       "The UK government has confirmed that mandatory e-invoicing will be introduced for VAT-registered businesses from 1 April 2029. Here is how the Peppol model and access points fit together…",
     image: "/images/How-UK-E-Invoicing-Will-Work-Peppol-Access-Points-and-System-to-System-Exchange-Explained.webp",
-    href: "/resources",
+    href: "/how-uk-e-invoicing-will-work-peppol-access-points-and-system-to-system-exchange-explained",
   },
   {
     title: "UK E-Invoicing Becomes Mandatory from April 2029: What VAT-Registered Businesses Must Know",
@@ -24,7 +24,7 @@ const articles: Article[] = [
     excerpt:
       "The UK government has confirmed in the Autumn Budget 2025 that electronic invoicing (e-invoicing) will become mandatory for VAT-registered businesses…",
     image: "/images/UK-E-Invoicing-Becomes-Mandatory-from-April-2029-What-VAT-Registered-Businesses-Must-Know-01.webp",
-    href: "/resources",
+    href: "/uk-e-invoicing-becomes-mandatory-from-april-2029-what-vat-registered-businesses-must-know",
   },
   {
     title: "UAE E-Invoicing: Complete Guide for Businesses, Compliance, and Future Readiness",
